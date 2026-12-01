@@ -78,12 +78,18 @@ observation.
 | `kind` | `band` \| `equivalence` | `band` | `equivalence` reads the same limit as a pre-registered margin |
 | `metric` | `max_abs_error` \| `mean_abs_error` \| `rmse` \| `normalised_max_abs_error` | `max_abs_error` | which number is judged |
 
+### `flat_criterion`
+
+| Field | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `flat_criterion` | criterion \| null | `null` | criterion used when the reference range is at or below `degenerate_range`; `null` derives `max_abs_error` at the main criterion's `atol`/`rtol` |
+
 ### `sufficiency`
 
 | Field | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `min_coverage` | number in [0, 1] | `0.0` | below this the comparison is `invalid` |
-| `degenerate_range` | number | `0.0` | reference range at or below this cannot support an absolute criterion |
+| `degenerate_range` | number | `0.0` | reference range at or below this selects `flat_criterion` |
 | `reject_shift_at_boundary` | boolean | `true` | a best shift at the search edge is `invalid` |
 
 ## Example
@@ -103,6 +109,7 @@ observation.
       "policy": {
         "comparison": {"interpolation": "linear", "shift_samples": 2, "max_gap_samples": 0},
         "criterion": {"atol": 0.001, "rtol": 0.01, "kind": "band", "metric": "max_abs_error"},
+        "flat_criterion": null,
         "sufficiency": {"min_coverage": 0.95, "degenerate_range": 1e-12}
       },
       "params": {}

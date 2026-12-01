@@ -32,6 +32,20 @@ def test_policy_roundtrip_is_json_safe():
     assert Policy.from_dict(data) == original
 
 
+def test_flat_criterion_roundtrips_and_overrides_the_default():
+    original = Policy(
+        criterion=Criterion(atol=1e-3),
+        flat_criterion=Criterion(atol=1e-6, metric=MetricName.RMSE),
+    )
+    assert Policy.from_dict(original.to_dict()) == original
+    assert original.resolved_flat_criterion().metric is MetricName.RMSE
+
+    derived = Policy(criterion=Criterion(atol=1e-3, rtol=1e-2))
+    assert derived.resolved_flat_criterion() == Criterion(
+        atol=1e-3, rtol=1e-2, metric=MetricName.MAX_ABS
+    )
+
+
 def test_criterion_limit():
     criterion = Criterion(atol=0.1, rtol=0.1)
     assert criterion.limit(10.0) == pytest.approx(1.1)

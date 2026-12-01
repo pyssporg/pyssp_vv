@@ -167,21 +167,42 @@ class Policy:
     comparison: ComparisonPolicy = ComparisonPolicy()
     criterion: Criterion = Criterion(atol=1e-6)
     sufficiency: Sufficiency = Sufficiency()
+    flat_criterion: Criterion | None = None
     schema_version: str = SCHEMA_VERSION
+
+    def resolved_flat_criterion(self) -> Criterion:
+        """Criterion for a reference whose range is at or below the threshold.
+
+        A flat reference still has a well-defined magnitude, so it is judged by
+        absolute error at the normal tolerance. Declaring ``flat_criterion``
+        overrides that default.
+        """
+        if self.flat_criterion is not None:
+            return self.flat_criterion
+        return Criterion(
+            atol=self.criterion.atol,
+            rtol=self.criterion.rtol,
+            metric=MetricName.MAX_ABS,
+        )
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": self.schema_version,
             "comparison": self.comparison.to_dict(),
             "criterion": self.criterion.to_dict(),
+            "flat_criterion": (
+                self.flat_criterion.to_dict() if self.flat_criterion is not None else None
+            ),
             "sufficiency": self.sufficiency.to_dict(),
         }
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "Policy":
+        flat = data.get("flat_criterion")
         return cls(
             comparison=ComparisonPolicy.from_dict(data.get("comparison", {})),
             criterion=Criterion.from_dict(data["criterion"]),
+            flat_criterion=Criterion.from_dict(flat) if flat else None,
             sufficiency=Sufficiency.from_dict(data.get("sufficiency", {})),
             schema_version=str(data.get("schema_version", SCHEMA_VERSION)),
         )

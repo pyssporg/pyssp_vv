@@ -19,7 +19,7 @@ Run with `python -m pytest`.
 | File | Proves |
 | --- | --- |
 | `test_measure.py` | Resampling, comparison over a trajectory pair, normalisation, the comparison table, local shift errors, metric rows. Numeric expectations inherited from the upstream port. |
-| `test_judge.py` | Judgment from fabricated metric tables: pass, fail with reason, rtol scaling, invalid on low coverage, degenerate reference, boundary shift, non-finite metric, no comparable samples, pessimistic aggregation, invalid dominating failure. No simulation, no numeric library. |
+| `test_judge.py` | Judgment from fabricated metric tables: pass, fail with reason, rtol scaling, invalid on low coverage, flat reference judged by absolute error, boundary shift, non-finite metric, no comparable samples, pessimistic aggregation, invalid dominating failure. No simulation, no numeric library. |
 | `test_policy.py` | Policies and assessments round-trip as JSON and reject nonsense: unknown keys, a factor held constant, a negative criterion, out-of-range sufficiency, an assessment without an oracle. |
 | `test_evidence.py` | Bundle round-trip, relative paths, directory digests tracking content, non-JSON metrics refused before writing, metric CSV, summary rows. |
 | `test_figures.py` | Figure specification as data, and the matplotlib adapter. |

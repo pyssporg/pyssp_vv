@@ -30,9 +30,10 @@ More importantly, three ways a comparison can mislead are checked *before* the
 criterion:
 
 1. **Preconditions** — are the two sides comparable at all?
-2. **Sufficiency** — could this test have failed? Low coverage, a degenerate
-   expectation, or a shift that hit the search boundary make the comparison
-   unfit to judge.
+2. **Sufficiency** — could this test have failed? Low coverage or a shift that
+   hit the search boundary make the comparison unfit to judge. A *flat*
+   expectation (reference range at or below `degenerate_range`) is not unfit: it
+   is judged by an absolute `flat_criterion`.
 3. **Criterion** — only then is the declared margin applied.
 
 A comparison that fails 1 or 2 is `invalid`, never `fail`. `invalid` means the

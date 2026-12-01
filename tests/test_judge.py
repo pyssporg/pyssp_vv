@@ -80,9 +80,44 @@ def test_low_coverage_is_invalid_even_when_the_error_is_zero():
     assert "coverage-below-minimum" in codes(result)
 
 
-def test_degenerate_reference_is_invalid():
-    metric = FakeMetric(reference_min=0.0, reference_max=0.0)
+def test_flat_reference_is_judged_by_absolute_error():
+    metric = FakeMetric(reference_min=97.0, reference_max=97.0, max_abs_error=0.0)
     result = judge([metric], policy(degenerate_range=0.0))
+    assert result.verdict is Verdict.PASS
+    assert "flat-signal" in codes(result)
+    assert "degenerate-signal" not in codes(result)
+
+
+def test_flat_reference_can_fail_on_the_flat_criterion():
+    metric = FakeMetric(reference_min=97.0, reference_max=97.0, max_abs_error=0.5)
+    result = judge([metric], policy(atol=0.1))
+    assert result.verdict is Verdict.FAIL
+    assert "criterion-exceeded" in codes(result)
+    assert "flat-signal" in codes(result)
+
+
+def test_flat_criterion_can_be_declared():
+    metric = FakeMetric(reference_min=97.0, reference_max=97.0, max_abs_error=0.5)
+    result = judge(
+        [metric],
+        Policy(
+            criterion=Criterion(atol=0.1),
+            flat_criterion=Criterion(atol=0.6),
+        ),
+    )
+    assert result.verdict is Verdict.PASS
+
+
+def test_near_constant_reference_below_threshold_is_flat():
+    metric = FakeMetric(reference_min=1.0, reference_max=1.05, max_abs_error=0.0)
+    result = judge([metric], policy(degenerate_range=0.1))
+    assert result.verdict is Verdict.PASS
+    assert "flat-signal" in codes(result)
+
+
+def test_non_finite_reference_range_is_invalid():
+    metric = FakeMetric(reference_min=float("nan"), reference_max=0.0)
+    result = judge([metric], policy())
     assert result.verdict is Verdict.INVALID
     assert "degenerate-signal" in codes(result)
 

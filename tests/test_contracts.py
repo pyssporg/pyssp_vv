@@ -188,7 +188,7 @@ def test_judgment_from_real_metrics_equals_judgment_from_a_hand_built_view():
         policy(atol=0.3, metric=MetricName.RMSE),  # rmse 0.354 > 0.3
         policy(atol=0.2, metric=MetricName.NORMALISED_MAX_ABS),  # 0.25 > 0.2
         policy(atol=0.6, min_coverage=1.0),  # coverage is exactly 1.0
-        policy(atol=0.6, degenerate_range=2.0),  # range 1.0 <= 2.0, invalid
+        policy(atol=0.6, degenerate_range=2.0),  # flat: range 1.0 <= 2.0, pass
     )
 
     for item in policies:
@@ -199,7 +199,6 @@ def test_judgment_from_real_metrics_equals_judgment_from_a_hand_built_view():
     assert {judge([real], item).verdict.value for item in policies} == {
         "pass",
         "fail",
-        "invalid",
     }
 
 
@@ -245,7 +244,7 @@ def test_adapter_and_signal_metrics_reach_the_same_verdict():
         policy(atol=0.3, metric=MetricName.RMSE),  # fail
         policy(atol=0.2, metric=MetricName.NORMALISED_MAX_ABS),  # fail
         policy(atol=0.6, min_coverage=0.9),  # pass: coverage is 1.0
-        policy(atol=0.6, degenerate_range=2.0),  # invalid: range 1.0 <= 2.0
+        policy(atol=0.6, degenerate_range=2.0),  # flat: range 1.0 <= 2.0, pass
     )
 
     for item in policies:
@@ -254,7 +253,6 @@ def test_adapter_and_signal_metrics_reach_the_same_verdict():
     assert {judge([view], item).verdict.value for item in policies} == {
         "pass",
         "fail",
-        "invalid",
     }
 
 

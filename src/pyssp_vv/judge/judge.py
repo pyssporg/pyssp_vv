@@ -63,8 +63,8 @@ class Judgment:
         }
 
 
-def _value_for(metric: MetricView, policy: Policy) -> float:
-    return float(getattr(metric, policy.criterion.metric.value))
+def _value_for(metric: MetricView, criterion) -> float:
+    return float(getattr(metric, criterion.metric.value))
 
 
 def _reference_peak(metric: MetricView) -> float:
@@ -89,13 +89,18 @@ def judge_signal(metric: MetricView, policy: Policy) -> SignalJudgment:
         )
 
     reference_range = metric.reference_max - metric.reference_min
-    if not math.isfinite(reference_range) or reference_range <= sufficiency.degenerate_range:
+    criterion = policy.criterion
+    flat_reference = False
+    if not math.isfinite(reference_range):
         reasons.append(
             Reason(
                 "degenerate-signal",
-                f"reference range={reference_range:.6g} <= {sufficiency.degenerate_range:.6g}",
+                f"reference range={reference_range:.6g} is not finite",
             )
         )
+    elif reference_range <= sufficiency.degenerate_range:
+        flat_reference = True
+        criterion = policy.resolved_flat_criterion()
 
     if (
         sufficiency.reject_shift_at_boundary
@@ -110,8 +115,8 @@ def judge_signal(metric: MetricView, policy: Policy) -> SignalJudgment:
             )
         )
 
-    value = _value_for(metric, policy)
-    limit = policy.criterion.limit(_reference_peak(metric))
+    value = _value_for(metric, criterion)
+    limit = criterion.limit(_reference_peak(metric))
 
     blocking = [reason for reason in reasons if reason.code != "criterion-exceeded"]
     if blocking:
@@ -134,11 +139,19 @@ def judge_signal(metric: MetricView, policy: Policy) -> SignalJudgment:
         )
 
     verdict = Verdict.PASS if value <= limit else Verdict.FAIL
+    if flat_reference:
+        reasons.append(
+            Reason(
+                "flat-signal",
+                f"reference range={reference_range:.6g}; "
+                f"judged by {criterion.metric.value}",
+            )
+        )
     if verdict is Verdict.FAIL:
         reasons.append(
             Reason(
                 "criterion-exceeded",
-                f"{value:.6g} > {limit:.6g} ({policy.criterion.metric.value})",
+                f"{value:.6g} > {limit:.6g} ({criterion.metric.value})",
             )
         )
     return SignalJudgment(

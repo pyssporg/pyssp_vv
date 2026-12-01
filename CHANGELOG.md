@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A flat reference (range at or below `degenerate_range`, default: exact
+  constants) is judged by `flat_criterion` — absolute error at the main
+  criterion's tolerance — instead of being reported `invalid`. A non-finite
+  reference range stays `invalid`. `Policy.flat_criterion` may override the
+  derived criterion; the reason `flat-signal` records the substitution.
+
 ## [0.3.0] - 2026-11-24
 
 ### Changed

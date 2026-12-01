@@ -29,8 +29,9 @@ Four steps, in order. A later step does not run if an earlier one fails.
 
 1. **Preconditions** — the comparison has signals, samples, and finite values.
 2. **Sufficiency** — could this test have failed? Coverage below the minimum, a
-   degenerate expectation, or a shift at the search boundary make the comparison
-   unfit to judge.
+   non-finite reference range, or a shift at the search boundary make the
+   comparison unfit to judge. A flat expectation (reference range at or below
+   `degenerate_range`) selects the absolute `flat_criterion` instead.
 3. **Criterion** — the declared margin, evaluated on the selected metric.
 4. **Disposition** — a recorded waiver, applied by the caller, converts a failure
    to `waived`. It never edits metrics.
