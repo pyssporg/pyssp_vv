@@ -19,7 +19,7 @@ DEFAULT_DISTRIBUTIONS = (
     "pyssp-workflow",
     "fmpy",
     "OMSimulator",
-    "ssp4sim",
+    "pyssp4sim",
 )
 
 
