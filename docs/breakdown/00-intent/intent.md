@@ -18,6 +18,13 @@ and keeps them apart:
   alignment and normalisation policy;
 - **judgment** — whether that difference is acceptable, and why.
 
+Measurement also includes an artifact-agnostic **region** primitive: a convex
+envelope (`Hull`) built from points, a box, or JSON, with `area`, `contains`,
+`signed_margin`, `intersection`, and `union`. It is a V&V primitive — an
+operating or reference envelope is a region, and containment with a margin is
+measurement evidence. A region computes; it carries no thresholds and no
+verdicts.
+
 A claim is expressed as an assessment: one independent factor, the factors held
 constant across its levels, and one or more oracles, each carrying a versioned
 policy. Running an assessment produces an evidence bundle.
@@ -45,7 +52,7 @@ policy. Running an assessment produces an evidence bundle.
 - **Public API is the only non-standard border.** Standard artifacts are
   preferred. When a caller needs an object instead, it receives a documented
   public type (`Trajectory`, `Comparison`, `SignalMetrics`, `Policy`,
-  `Judgment`, `Verdict`, `EvidenceBundle`); internal modules and private
+  `Judgment`, `Verdict`, `EvidenceBundle`, `Hull`); internal modules and private
   objects stay inside.
 
 ## Non-goals

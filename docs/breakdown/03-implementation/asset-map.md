@@ -9,7 +9,7 @@ status: current
 
 # Asset Map
 
-Four module packages plus a version module, one Python distribution.
+Five module packages plus a version module, one Python distribution.
 
 ## Module packages
 
@@ -17,15 +17,17 @@ Four module packages plus a version module, one Python distribution.
 | --- | --- | --- |
 | `policy` | `__init__.py` | `Policy`, `Criterion`, `CriterionKind`, `MetricName`, `ComparisonPolicy`, `Sufficiency` |
 | `measure` | `series.py`, `alignment.py`, `metrics.py`, `figures.py` | `Trajectory`, `Grid`, `Alignment`, `Interpolation`, `Extrapolation`, `SignalMetrics`, `Comparison`, `FigureSpec` |
+| `region` | `hull.py` | `Hull` |
 | `judge` | `verdict.py`, `criteria.py`, `judge.py`, `assessment.py`, `protocol.py` | `Verdict`, `MetricView`, `Reason`, `SignalJudgment`, `Judgment`, `Factor`, `OracleRef`, `Disposition`, `Assessment`, `Oracle`, `OracleContext`, `Candidate`, `Provenance` |
 | `evidence` | `bundle.py`, `environment.py`, `hashing.py`, `metrics.py` | `EvidenceBundle`, `InputRef`, `VerdictRecord`, `MetricRow`, `ComparisonSummary` |
 
 ## Entry points
 
-| Function | Module | Purpose |
+| Symbol | Module | Purpose |
 | --- | --- | --- |
 | `compare` | `measure.metrics` | One reference/candidate pair, all selected signals |
 | `compare_many` | `measure.metrics` | Many candidates against one reference |
+| `Hull` | `region.hull` | Convex envelope; build from points, box, or JSON, then `area`, `contains`, `signed_margin`, `intersection`, `union` |
 | `metric_rows` | `measure.metrics` | Comparison to metric-table rows |
 | `build_figure_spec`, `render_figure` | `measure.figures` | Figure specification, then rendering |
 | `judge`, `judge_signal` | `judge.judge` | Metric views to a verdict with reasons |
@@ -41,8 +43,8 @@ independently of it.
 
 ## Dependencies
 
-`numpy` is the base dependency for `measure`. `policy`, `judge`, and `evidence`
-use the standard library only.
+`numpy` is the base dependency for `measure` and `region`. `policy`, `judge`,
+and `evidence` use the standard library only.
 
 ## Owns
 - Which concrete module and public symbol realizes which architecture concern.

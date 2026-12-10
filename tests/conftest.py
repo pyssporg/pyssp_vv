@@ -18,6 +18,7 @@ LEVEL_BY_FILE = {
     "test_measure.py": "level_unit",
     "test_judge.py": "level_unit",
     "test_policy.py": "level_unit",
+    "test_region.py": "level_unit",
     "test_evidence.py": "level_component",
     "test_figures.py": "level_component",
     "test_contracts.py": "level_contract",

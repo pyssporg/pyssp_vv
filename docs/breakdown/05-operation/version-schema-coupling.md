@@ -16,7 +16,7 @@ Two version numbers, moved independently.
 | package version | `pyproject.toml` `[project] version` | release of the distribution |
 | `SCHEMA_VERSION` | `src/pyssp_vv/version.py` | shape of the artifacts the package writes |
 
-Both read `0.1.0` today.
+The package version is `0.4.0`; `SCHEMA_VERSION` is `0.1.0`.
 
 ## Rules
 

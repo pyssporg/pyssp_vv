@@ -2,7 +2,7 @@
 id: INFO-008
 type: info
 title: Layering Invariants
-summary: Import rules for the four module packages and the test that guards each one.
+summary: Import rules for the module packages and the test that guards each one.
 date: 2026-10-27
 status: current
 ---
@@ -10,7 +10,8 @@ status: current
 # Layering Invariants
 
 Five rules, each guarded by a test in `tests/test_layering.py`. The test walks
-every module under `src/pyssp_vv` with `ast`; fix the code, not the test.
+every module under `src/pyssp_vv`, `region` included, with `ast`; fix the code,
+not the test.
 
 ## Rules
 
@@ -47,6 +48,12 @@ simulation or a numeric library.
 
 `pyssp_vv` is the bottom of the dependency graph. Consumers depend on it, never
 the reverse.
+
+`region` is a numeric layer like `measure`, but the suite adds no region-specific
+rule: `tests/test_layering.py` has no numpy-only or `pylsuq` guard for it today.
+The only enforced boundary that reaches it is `test_no_pyssp_project_is_imported`,
+which forbids the listed `pyssp_*` prefixes; `pylsuq` and `pyls_vvuq` are not on
+that list. The `region` dependency boundary is stated in INFO-002.
 
 ## Owns
 - The import boundary and its enforcement.

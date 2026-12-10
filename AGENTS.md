@@ -32,7 +32,14 @@ apart two trajectories are under an explicit alignment and normalisation policy,
 and judges whether that difference is acceptable, with reasons. Measurement and
 judgment stay separate, and a claim is stated before evidence is collected.
 
-- Modules: `policy`, `measure`, `judge`, and `evidence`.
+- Modules: `policy`, `measure`, `judge`, `evidence`, and `region`.
+- `region` is the artifact-agnostic 2D envelope primitive: a convex `Hull` built
+  from points, a box, or JSON, with area, containment, signed margin,
+  intersection, and union. It uses numpy only and carries no thresholds and no
+  verdicts.
+- The LS-UQ document binding (`to_pylsuq`) lives in the standalone `pylsuq`
+  (`pyls_vvuq`) package, which consumes `pyssp_vv.region`; the arrow is
+  `pylsuq -> pyssp_vv`, never the reverse.
 - It sits at the bottom of the pyssp dependency graph; consumers depend on it,
   never the reverse.
 
@@ -77,6 +84,6 @@ judgment stay separate, and a claim is stated before evidence is collected.
 
 - Python >= 3.11.
 - Install: `pip install -e ".[dev]"`; `numpy` is the base dependency of the
-  measurement layer.
+  measurement and `region` layers.
 - Tests: `python -m pytest` (pyproject sets `pythonpath`); lint with
   `ruff check src tests` (line length 100, py311).

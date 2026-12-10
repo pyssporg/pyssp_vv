@@ -2,22 +2,28 @@
 
 Verification and validation for simulation models.
 
-Two capabilities, one distribution:
+Two capabilities and a shared region primitive, one distribution:
 
 ```text
-measure/                     judge/
-series, alignment,           roles, criterion, sufficiency,
-metrics, coverage,           dispositions, verdicts
-normalisation, figures
-        │                            │
-        └────────► policy ◄──────────┘
-                     │
-                 evidence
+measure/            region/                   judge/
+series, alignment,  hull, area,              roles, criterion, sufficiency,
+metrics, coverage,  containment, margin,     dispositions, verdicts
+normalisation,      intersection, union
+figures
+        │                                       │
+        └────────────► policy ◄─────────────────┘
+                          │
+                      evidence
 ```
 
 `measure` answers *how far apart* two trajectories are. `judge` answers
 *is that acceptable, and why*. Neither answers the other's question, and the
 split is enforced by tests rather than convention.
+
+`region` is the artifact-agnostic envelope primitive: a convex `Hull` built from
+points, a box, or JSON, with `area`, `contains`, `signed_margin`, `intersection`,
+and `union`. It computes a region and a margin; it carries no thresholds and
+returns no verdict.
 
 ## Why judgment is separate from measurement
 
@@ -61,8 +67,8 @@ needs and what a claim is made of.
 pip install -e ".[dev]"          # measurement layer, contracts, and test tools
 ```
 
-`numpy` is the base dependency of the measurement layer; `policy`, `judge`, and
-`evidence` remain standard-library only.
+`numpy` is the base dependency of the measurement and `region` layers;
+`policy`, `judge`, and `evidence` remain standard-library only.
 
 ## Use
 
@@ -89,11 +95,13 @@ judgment.reasons        # (Reason('criterion-exceeded', '0.1 > 0.05 (max_abs_err
 
 ## Status
 
-`0.2.0`, alpha. Implemented: trajectories, alignment (linear and step
+`0.4.0`, alpha. Implemented: trajectories, alignment (linear and step
 interpolation, clamp/NaN extrapolation, shift search), metric families,
 coverage, normalisation, policy, judgment with reason codes, evidence bundles,
-and figure rendering (`build_figure_spec`, `render_figure`; matplotlib is
-imported only inside `render_figure`).
+figure rendering (`build_figure_spec`, `render_figure`; matplotlib is imported
+only inside `render_figure`), and the artifact-agnostic region primitive
+(`Hull`: points, box, or JSON; area, containment, signed margin, intersection,
+union; numpy only, no thresholds or verdicts).
 
 ## Development
 

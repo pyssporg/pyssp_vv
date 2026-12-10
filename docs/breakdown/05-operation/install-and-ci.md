@@ -21,8 +21,12 @@ Python >= 3.11.
 
 | Install | Provides |
 | --- | --- |
-| base | `policy`, `judge`, `evidence`, and the numpy-backed `measure` |
+| base | `policy`, `judge`, `evidence`, and the numpy-backed `measure` and `region` |
 | `dev` | pytest, numpy, ruff |
+
+`measure` and `region` both need numpy, a base dependency. The LS-UQ document
+binding (`to_pylsuq`) is not a dependency of this package: it lives in the
+standalone `pylsuq` package and points inward (`pylsuq -> pyssp_vv`, INFO-002).
 
 ## Local commands
 
