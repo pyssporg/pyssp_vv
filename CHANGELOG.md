@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
+### Added
+
+- Artifact-agnostic `region` primitive: `Hull` built from points, a box, or
+  JSON, with `area`, `contains`, `signed_margin`, `intersection`, and `union`.
+  Numpy only; no thresholds and no verdicts. The LS-UQ document binding stays
+  in the standalone `pyls_vvuq`/`pylsuq` package, which consumes this core.
+
 ### Changed
 
 - A flat reference (range at or below `degenerate_range`, default: exact
